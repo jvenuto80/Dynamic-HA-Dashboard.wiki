@@ -23,7 +23,17 @@ dashboard over:
 
 1. Export from your current dashboard (above).
 2. Install + open the add-on.
-3. Import the file there.
+3. **Connect first:** in **Settings → Home Assistant**, enter your server URL and
+   **Long-Lived Access Token**, then **Save & reload** so the dashboard is
+   connected.
+4. **Then import:** **Settings → Dashboard data → Import layout**, pick the file.
+
+> **Set up the token and import the layout one at a time, not together.** If you
+> enter the token *and* import the backup in the same Settings session, the
+> dashboard may reload into the imported layout without the connection applied and
+> come up empty. The fix: re-open **Settings**, re-enter the **Long-Lived Access
+> Token**, and **Save & reload** — the dashboard then populates with your backup.
+> Doing the token first (step 3) and the import second (step 4) avoids this.
 
 ## Notes for maintainers
 

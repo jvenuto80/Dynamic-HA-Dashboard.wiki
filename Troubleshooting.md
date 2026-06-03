@@ -42,6 +42,19 @@ Back it up anytime via **Settings → Dashboard data → Export layout**. See
 The token is stored only in the browser's `localStorage`. It is never written to
 disk by the add-on or baked into the image.
 
+## My dashboard is empty after importing a backup
+
+This usually happens when you **enter the token and import the layout in the same
+Settings session** — the dashboard reloads into the imported layout without the
+connection applied. Fix it by setting them up **one at a time**:
+
+1. Open **Settings → Home Assistant**, enter your URL + **Long-Lived Access
+   Token**, then **Save & reload** (confirm the dashboard is connected).
+2. Open **Settings → Dashboard data → Import layout** and pick your file.
+
+If it's already empty, just re-open **Settings**, re-enter the **Long-Lived Access
+Token**, and **Save & reload** — the dashboard then populates with your backup.
+
 ## What happens if I set a direct port instead of Ingress-only?
 
 You get a stable `http://<ha-ip>:<port>` URL that's great for kiosks/tablets, but
