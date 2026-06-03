@@ -42,6 +42,16 @@ Back it up anytime via **Settings → Dashboard data → Export layout**. See
 The token is stored only in the browser's `localStorage`. It is never written to
 disk by the add-on or baked into the image.
 
+## What happens if I set a direct port instead of Ingress-only?
+
+You get a stable `http://<ha-ip>:<port>` URL that's great for kiosks/tablets, but
+**that port has no Home Assistant login** in front of it — anyone on your network
+who reaches it sees the dashboard UI. Your HA data is still protected by the token
+(a fresh device sees an unconfigured dashboard until a token is entered). Keep the
+port on your **LAN only** — don't expose it to the internet. Both Ingress and the
+direct port can run at once. See **[Installation](Installation)** → *Ingress vs.
+direct port*.
+
 ## The dashboard can't connect to HA
 
 The browser connects to HA directly over WebSocket. Make sure the **Server URL**
