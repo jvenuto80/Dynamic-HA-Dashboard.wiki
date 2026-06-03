@@ -68,6 +68,13 @@ default, so a new device opens the shared layout with no connection. Two options
 - Or just enter the **Long-Lived Access Token** on the new device in **Settings →
   Home Assistant** and **Save & reload**.
 
+> Enable the toggle on a device that has a **complete, working** connection — both
+> the **Server URL** and token filled in and **Test connection** passing. If the
+> URL is left blank, other devices fall back to `homeassistant.local:8123`, which
+> often isn't reachable and shows **Connection failed**. A device that already has
+> a partial connection (e.g. a token but no URL) will adopt the shared one on its
+> next reload.
+
 See **[Configuration](Configuration)** → *Remember connection on this server*.
 
 ## What happens if I set a direct port instead of Ingress-only?
