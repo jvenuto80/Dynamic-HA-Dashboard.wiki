@@ -33,8 +33,9 @@ media, etc.). **Fully configurable in edit mode**:
 
 Config persists on the view (`view.glance`) so it syncs across devices. The header
 **greeting is dynamic** — it names whoever is actually home from the `person.*`
-states (e.g. "Good night, Alex & Sam!" or just one name, or none when nobody's
-home).
+states (e.g. "Good night, Alex & Sam!" or just one name). When nobody is home
+it drops the names entirely and shows only the time-of-day greeting ("Good
+morning") — so a user viewing the dashboard while away isn't greeted by name.
 
 ## "Premium feel" polish
 
