@@ -111,3 +111,7 @@ Settings modal. See **[Configuration](Configuration)**.
 When a new version is published, the add-on page shows an **Update** button. After
 updating, **restart** the add-on so the sidebar panel re-registers (see
 **[Troubleshooting](Troubleshooting)** if the panel name looks stale).
+
+**Update** rebuilds the dashboard from the latest source automatically. If you ever
+need to force a fresh build without a version change (e.g. testing new code on the
+same version), use the add-on's ⋮ menu → **Rebuild**.

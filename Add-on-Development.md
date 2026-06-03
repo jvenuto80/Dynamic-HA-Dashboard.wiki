@@ -19,7 +19,7 @@ and the root `repository.yaml` registers the add-on repository.
 ## Versioning (keep in sync!)
 
 - `package.json` `version` and `addon/config.yaml` `version` **must match**
-  (currently `0.9.2.1-beta`).
+  (currently `0.9.3.1-beta`).
 - **Bump `addon/config.yaml` on every add-on change** so HA detects an update and
   re-registers the sidebar panel. Add a matching `addon/CHANGELOG.md` entry.
 
@@ -33,6 +33,11 @@ and the root `repository.yaml` registers the add-on repository.
   toggle "Show in sidebar" off/on).
 - First install builds from source on-device — it needs internet and takes a few
   minutes.
+- **Update reliably rebuilds from latest source.** The Dockerfile `ADD`s the
+  GitHub API commit endpoint for `DASHBOARD_REF` right before `git clone`, so the
+  clone layer's cache is busted whenever `main` moves. Without it, an **Update**
+  could reuse a cached (stale) clone and ship old code — only the **Rebuild**
+  button (`--no-cache`) would have been reliable.
 - Generating art: use `rsvg-convert` (e.g. `rsvg-convert -w 600 logo.svg -o
   logo-glance.png`). ImageMagick's SVG path is unreliable here (no Ghostscript).
 - The logo filename includes a suffix (`logo-glance.png`) to bust GitHub's image
