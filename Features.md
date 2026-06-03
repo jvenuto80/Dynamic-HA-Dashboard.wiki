@@ -8,6 +8,14 @@
   devices on the same host; persists to `/data` on the add-on).
 - **Per-tile settings** (`TileSettings`) — camera entity, links, quick actions,
   flyout config, reverse slider, custom artwork entity, tile size/span.
+- **Tile sizes** — by default tiles are compact 1x1; vacuums and covers (with a
+  current_position attribute) auto-pick a tall 1x2 to fit their controls. Light
+  tiles stay 1x1 even when on (the brightness slider works across the compact
+  tile) so toggling a light doesn't reflow the grid. You can override any tile's
+  size in **TileSettings** (1x1, 2x1, 1x2, 2x2) — those manual choices are always
+  preserved on the auto-sized defaults.
+- **Gap-filling layout** — the tile grid uses `grid-auto-flow: dense`, so 1x1
+  tiles backfill empty space left by taller (1x2) tiles instead of leaving holes.
 - **Layout export / import** (Settings → Dashboard data) — see
   **[Layout: Backup & Restore](Layout-Backup-and-Restore)**.
 
