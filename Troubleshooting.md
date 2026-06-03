@@ -18,17 +18,6 @@ The button only **opens the Add repository dialog** (you still click **Add**), a
 on some HA/browser versions it just lands on the Add-on Store without the dialog.
 Use the **manual steps** in [Installation](Installation).
 
-## The logo / image didn't update on GitHub
-
-GitHub caches images via its camo proxy and serves the old file from the same URL.
-The fix is to change the file's URL (we renamed `logo.png` → `logo-glance.png`). If
-you still see the old one, hard-refresh your browser.
-
-## Add-on build fails: "base name (${BUILD_FROM}) should not be blank"
-
-`ARG BUILD_FROM` must be declared **before the first `FROM`** in the Dockerfile
-(global scope) so the runtime stage can use it. This is fixed in current versions.
-
 ## Add-on install takes a long time
 
 First install **builds from source on your device** (clones the repo + `npm run
