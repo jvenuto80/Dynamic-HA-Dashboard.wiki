@@ -40,7 +40,9 @@ Back it up anytime via **Settings → Dashboard data → Export layout**. See
 ## Is my token safe?
 
 The token is stored only in the browser's `localStorage`. It is never written to
-disk by the add-on or baked into the image.
+disk by the add-on or baked into the image — unless you opt in to **Remember
+connection on this server**, which stores it on the add-on's `/data` so other
+devices can auto-connect (see [Configuration](Configuration)).
 
 ## My dashboard is empty after importing a backup
 
@@ -54,6 +56,19 @@ connection applied. Fix it by setting them up **one at a time**:
 
 If it's already empty, just re-open **Settings**, re-enter the **Long-Lived Access
 Token**, and **Save & reload** — the dashboard then populates with your backup.
+
+## My new tablet/kiosk shows empty tiles (token didn't carry over)
+
+The layout is shared across devices, but the token is stored per-browser by
+default, so a new device opens the shared layout with no connection. Two options:
+
+- **Recommended:** on a device that's already connected, open **Settings → Home
+  Assistant**, turn on **Remember connection on this server**, and **Save**. New
+  devices then auto-connect on first open — no token to type on each one.
+- Or just enter the **Long-Lived Access Token** on the new device in **Settings →
+  Home Assistant** and **Save & reload**.
+
+See **[Configuration](Configuration)** → *Remember connection on this server*.
 
 ## What happens if I set a direct port instead of Ingress-only?
 

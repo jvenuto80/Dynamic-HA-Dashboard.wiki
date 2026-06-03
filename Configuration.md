@@ -16,6 +16,21 @@ baked into the image.
 
 > Make sure the **Server URL** is reachable from the device viewing the dashboard.
 
+### Remember connection on this server (opt-in)
+
+By default the token lives only in the browser you typed it into, so each new
+device (tablet, kiosk) has to enter it again. Turn on **Remember connection on
+this server** under **Settings → Home Assistant** and save to store the URL +
+token server-side (`/data/connection.json` on the add-on). Any device that opens
+the dashboard **without** a local token then adopts the saved connection
+automatically and loads live data on first open.
+
+- Off by default — the secure per-device behavior is preserved unless you opt in.
+- Turning it back off clears the stored connection from the server.
+- Anyone who can reach the dashboard can use the saved connection, so only enable
+  it on a trusted local network. Since this is all local, you can change the
+  token in HA at any time to revoke access.
+
 ### Connection resolution order (local dev)
 
 Values resolve: **Settings (localStorage) → Vite env → default**.
@@ -44,11 +59,12 @@ All animations respect `prefers-reduced-motion: reduce`.
 
 - **App settings** (HA URL, token, theme, accent) → `localStorage` (per
   browser/device).
+- **Shared connection** (opt-in) → if **Remember connection on this server** is
+  enabled, the URL + token are also stored server-side in `connection.json`
+  (`/data/connection.json` on the add-on) so other devices auto-connect.
 - **Dashboard layout** → server-side `layouts.json` via the Vite middleware
   (shared across devices on the same host); on the add-on it persists to
   `/data/layouts.json` and survives restarts/updates.
-
-Cross-device settings sync is a future consideration — see `TODO.md` in the repo.
 
 ---
 
