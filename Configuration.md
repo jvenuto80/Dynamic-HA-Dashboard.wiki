@@ -6,8 +6,11 @@ The dashboard talks to HA directly over WebSocket from the browser, and the add-
 **does not store your token**. On first open:
 
 1. Click the **gear / Settings** icon in the dashboard.
-2. Under **Home Assistant**, enter your **Server URL** (e.g.
-   `http://homeassistant.local:8123`) and a **Long-Lived Access Token**.
+2. Under **Home Assistant**, enter your **Server URL** and a **Long-Lived Access
+   Token**.
+   - Use your HA's **IP address**, e.g. `http://192.168.1.10:8123` — many devices
+     (tablets, Fire tablets, Fully Kiosk) can't resolve `homeassistant.local`, so
+     the IP form is the reliable choice. (Port is **8123**, HA's normal port.)
    - Create a token in HA → your **Profile → Long-Lived Access Tokens**.
 3. Click **Test connection**, then **Save & reload**.
 
@@ -15,6 +18,8 @@ The token is kept in that browser's `localStorage` only — never written to dis
 baked into the image.
 
 > Make sure the **Server URL** is reachable from the device viewing the dashboard.
+> On tablets/kiosks, prefer the **IP form** (`http://<HA-IP>:8123`) —
+> `homeassistant.local` often doesn't resolve there.
 
 ### Remember connection on this server (opt-in)
 

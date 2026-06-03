@@ -56,6 +56,11 @@ Then browse to **`http://<home-assistant-ip>:<port>`** — e.g.
 `http://192.168.1.10:3000`. Leaving the box **empty** keeps the add-on on Ingress
 only (sidebar panel).
 
+> Use your HA's **IP address**, not `homeassistant.local`, in the kiosk URL —
+> tablets/Fully Kiosk often can't resolve the `.local` hostname. The dashboard is
+> on port **3000**; HA's own API is on **8123** (that's what goes in the
+> dashboard's **Server URL** setting). There is no port 8124.
+
 > The box on the **left** is the **host** port (the number you type in your
 > browser). The **`3000/tcp`** label on the **right** is the container's fixed
 > port — don't change it. There is no separate top-level "Network" tab; the card

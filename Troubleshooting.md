@@ -92,3 +92,27 @@ direct port*.
 The browser connects to HA directly over WebSocket. Make sure the **Server URL**
 you entered in Settings is reachable from the device viewing the dashboard, and
 that the long-lived token is valid. Use **Test connection** in Settings.
+
+## "Connection failed" — use your HA's IP, not `homeassistant.local`
+
+Many devices (tablets, Fire tablets, Fully Kiosk, Chromecast) can't resolve the
+`homeassistant.local` mDNS hostname, so the default URL fails. **Set the Server
+URL in Settings to your HA's IP address with port 8123**, e.g.
+`http://192.168.1.10:8123` (replace with your HA IP). `http://homeassistant.local:8123`
+often will **not** work on those devices.
+
+## Fully Kiosk / tablet: which URL do I open?
+
+Two different things use two different ports — don't mix them up:
+
+| Setting | Use | Example |
+| --- | --- | --- |
+| **Server URL** (inside Settings) | HA's API | `http://<HA-IP>:8123` |
+| **Kiosk start URL** (Fully Kiosk address bar) | the dashboard itself | `http://<HA-IP>:3000` |
+
+- Point Fully Kiosk at **`http://<HA-IP>:3000`** (the add-on's direct port — set a
+  host port of `3000` first, see [Installation](Installation) → *Direct port
+  access*). `http://homeassistant.local:3000` usually fails on tablets; use the IP.
+- There is **no port 8124** — the dashboard runs on **3000**, HA's API on **8123**.
+- If you'd rather not open a direct port, open the dashboard through HA's sidebar
+  (Ingress) instead — but then you must be logged into HA in that browser.
