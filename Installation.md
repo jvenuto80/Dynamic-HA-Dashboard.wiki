@@ -40,6 +40,20 @@ Then click **Add**.
 
 Next: **[Configuration](Configuration)** for first-time token setup.
 
+### Direct port access (Fully Kiosk Browser, tablets, wall displays)
+
+By default the add-on is served through **Ingress** only (no exposed port — it
+inherits HA's authentication). To point a kiosk browser straight at the
+dashboard, give it a direct port:
+
+1. Open the add-on → **Network** tab.
+2. Map host port **`3000`** to the container's **`3000/tcp`** (or any free host
+   port you prefer).
+3. **Save** and restart the add-on.
+
+Then browse to **`http://<home-assistant-ip>:3000`**. The dashboard listens on
+container port **`3000`**.
+
 ---
 
 ## Option 2 — Local development
