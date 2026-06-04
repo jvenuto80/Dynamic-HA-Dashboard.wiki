@@ -16,6 +16,15 @@
   preserved on the auto-sized defaults.
 - **Gap-filling layout** — the tile grid uses `grid-auto-flow: dense`, so 1x1
   tiles backfill empty space left by taller (1x2) tiles instead of leaving holes.
+- **Compact sections** (Settings → Appearance, on by default) — flows whole room
+  sections into a responsive masonry so short sections sit side-by-side and fill
+  the screen width instead of each claiming a full-width band with a tall empty
+  gap. Section headings and separation stay intact; column count scales with the
+  viewport (1 → 4). Turn it off to stack every section full-width.
+- **Header layout** — the **People** avatars live in the header's top-right in
+  their own glass bubble, level with the **weather** widget. **Scenes** render in
+  a card at the **bottom** of the page so the room tiles appear sooner without
+  scrolling.
 - **Layout export / import** (Settings → Dashboard data) — see
   **[Layout: Backup & Restore](Layout-Backup-and-Restore)**.
 
