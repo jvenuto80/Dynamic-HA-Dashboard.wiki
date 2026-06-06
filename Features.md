@@ -68,6 +68,12 @@ auto-discovered from the entity's companion `camera.*_map` and `select.*` entiti
   devices, a **Small / Medium / Large** tile-size selector (fixed-width columns
   so a lone playing tile doesn't span the page), and a toggle for the Music
   Assistant button.
+- **Per-device artwork settings (edit mode)** — each device row has an **image
+  icon** ("Artwork and media settings") that opens a popup to toggle **Show
+  artwork** and pick an **Artwork source** (a companion `media_player` to borrow
+  album art from). Saved per device on the view (`view.mediaOverrides`) and applied
+  to every `media_player` merged into that device. See
+  **[Recipes → Fix missing media artwork](Recipes#fix-missing-media-artwork)**.
 - **Music Assistant search** (`MusicAssistantSearch`) — search the MA library
   (artists, albums, tracks, playlists) from a right-side flyout and tap a result
   to play it on any MA player. The player list is filtered to MA devices via the
@@ -110,6 +116,10 @@ HA media browser.
   in the app, no layout JSON editing by hand. Each page also has a **board-type**
   selector (**Tiles**, **Sensor graphs**, **NOC (servers)**, **Cameras**, **Now
   Playing**) and **per-page header toggles** to hide the greeting/weather/people.
+  Switching board type is one dropdown — see the recipes for
+  **[Now Playing](Recipes#switch-a-page-to-now-playing-media)**,
+  **[Sensor graphs](Recipes#switch-a-page-to-sensor-graphs)** and
+  **[Cameras](Recipes#switch-a-page-to-a-cameras-page)**.
 - **NOC (servers) board** — a monitoring page for infrastructure. See the
   dedicated **[NOC / Servers Dashboard](NOC-Servers-Dashboard)** page.
 - **Guided onboarding & empty states** — first-run guidance, friendlier

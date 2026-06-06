@@ -65,12 +65,31 @@ Give a tile's flyout extra buttons and related entities.
 ## Fix missing media artwork
 
 When a player reports no album art (common on some Android TV / ADB entities), pull
-the artwork from a companion player.
+the artwork from a companion player. There are **two places** to do this depending
+on the kind of page:
+
+**On a regular Tiles page** (the media player is a normal tile):
 
 1. **Edit mode → gear** on the media tile.
 2. In **Artwork source**, leave it on **Auto** to auto-detect, or pick a companion
    `media_player` that *does* expose artwork.
 3. Save.
+
+**On a Now Playing (media) page** (the auto board has no per-tile gear):
+
+1. **Edit mode** on the page.
+2. Click the **image icon** ("Artwork and media settings") on the device's row —
+   it appears on both shown and hidden devices.
+3. In the settings popup:
+   - **Show artwork** — toggle the album-art background on/off for that device.
+   - **Artwork source** — leave blank to auto-detect, or pick a companion
+     `media_player` that exposes artwork.
+4. Save. The choice is stored per device on the page
+   (`view.mediaOverrides`) and applies to every `media_player` entity merged into
+   that device.
+
+> See **[Switch a page to Now Playing (media)](#switch-a-page-to-now-playing-media)**
+> for the full Now Playing board walkthrough.
 
 ---
 
@@ -118,6 +137,68 @@ dashboard.
 
 > **Credit.** Inspired by
 > [fastxl2024/mass-search-card](https://github.com/fastxl2024/mass-search-card).
+
+---
+
+## Switch a page to Now Playing (media)
+
+Turn a page into an **auto "Now Playing" board** that lists your media devices and
+shows transport controls only when something is actually playing — no manual tile
+placement.
+
+1. **Switch the board type.** Enter **Edit mode** (pencil) → **Manage Pages**. On the
+   page you want, set the **board-type dropdown** to **Now Playing**. (Switch back to
+   **Tiles** any time to restore a normal control page.)
+2. **Show / hide devices.** In the page's **Edit mode**, a type-ahead filter lists
+   every detected media device. Toggle each one **shown** or **hidden** — hidden
+   devices stay listed in edit mode (with their settings button) so you can bring
+   them back.
+3. **Merge duplicate devices.** When one physical device exposes several
+   `media_player` entities (e.g. an Android TV with ADB + Cast + remote) and the name
+   heuristics can't tell they're the same, **select** them and **Merge into one**. A
+   badge + split button let you undo. (Persists as `view.mediaMerge`.)
+4. **Pick a tile size.** Use the **Small / Medium / Large** selector — columns are a
+   fixed width so a single playing tile doesn't stretch across the whole page.
+5. **Toggle the Music Assistant button.** Turn the **Music Assistant button** on/off
+   in the page's edit controls (see
+   **[Search and cast with Music Assistant](#search-and-cast-with-music-assistant)**).
+6. **Per-device artwork & media settings.** Click the **image icon** on a device row
+   to set **Show artwork** and an **Artwork source** for that device — see
+   **[Fix missing media artwork](#fix-missing-media-artwork)**.
+
+> Everything you set here is saved in your
+> **[layout backup](Layout-Backup-and-Restore)**.
+
+---
+
+## Switch a page to Sensor graphs
+
+Turn a page into a **sensor graphs** board — a clean page of trend/sparkline cards
+for your `sensor.*` entities instead of control tiles.
+
+1. Enter **Edit mode** → **Manage Pages**.
+2. Set the page's **board-type dropdown** to **Sensor graphs**.
+3. Optionally hide the **greeting / weather / people** header widgets with the three
+   per-page header toggles next to the dropdown.
+
+> A Sensor graphs page is the same underlying kind a **NOC (servers)** board builds
+> on (`kind: 'sensors'`). Switching a page to **NOC (servers)** simply adds a `noc`
+> config on top — see **[NOC / Servers Dashboard](NOC-Servers-Dashboard)**.
+
+---
+
+## Switch a page to a Cameras page
+
+Turn a page into a **camera wall** that shows your `camera.*` feeds in a grid
+(`CameraGrid`) instead of control tiles.
+
+1. Enter **Edit mode** → **Manage Pages**.
+2. Set the page's **board-type dropdown** to **Cameras**.
+3. Optionally hide the **greeting / weather / people** header widgets with the
+   per-page header toggles — handy for a clean, wall-mounted camera screen.
+
+> Want a camera on a *regular* tile instead of a whole page? See
+> **[Add a camera feed to a tile](#add-a-camera-feed-to-a-tile)**.
 
 ---
 
