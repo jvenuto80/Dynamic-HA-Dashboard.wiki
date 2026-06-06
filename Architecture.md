@@ -4,19 +4,22 @@
 src/
   main.tsx            App bootstrap: applyTheme(), installHaptics()
   App.tsx             Top-level shell: sidebar, header, views, detail flyout
-  config.ts           Static catalogs: HA_URL/TOKEN, scenes[], persons[]
+  config.ts           Seed catalogs (sample scenes[]/persons[]/rooms[], HA_URL/TOKEN); replaceable from the UI
   settings.ts         App settings (localStorage) + applyTheme()
   types.ts            Shared layout / entity types
 
   hooks/
     useHomeAssistant.ts  WebSocket connection, entity state, callHA, history/forecast
-    useLayout.ts         Loads/saves the layout (views, tiles, glance); export/import
+    useLayout.ts         Loads/saves the layout (views, tiles, glance); export/import; startBlank/reset
     useArtworkColor.ts   Extracts a dominant color from now-playing artwork
 
   lib/
     layout.ts          viewRows() and layout helpers
     tileSize.ts        Tile span/size logic
     glance.ts          At-a-glance metric catalog + computeMetric()
+    mediaDevices.ts    Media de-dup: friendlyName, deviceNameKey, group/dedupe (+ manual merges)
+    persons.ts         resolvePersons(): auto-discover person.* (config names override)
+    weather.ts         resolveWeatherId(): auto-discover/select the weather.* entity
     colorExtract.ts    Canvas-based dominant-color extraction
     viewTransition.ts  View Transitions API wrapper (shared-element morphs)
     haptics.ts         navigator.vibrate + delegated press listener
@@ -49,6 +52,18 @@ layouts.json           Persisted custom layout (on the add-on: /data/layouts.jso
 - For Ingress, Vite uses `base: './'`, a `BASE_URL`-relative `/layout` fetch, and
   `preview.allowedHosts: true` so assets and the persistence API work behind
   `/api/hassio_ingress/<token>/`.
+
+## Settings persistence
+
+- **App settings** (HA URL, token, theme, accent) save to **`localStorage`** per
+  browser/device by default.
+- **Dashboard layout** saves server-side to `layouts.json` via the Vite middleware
+  — shared across devices on the same host, and persisted to `/data/layouts.json`
+  on the add-on.
+- **Remember connection on this server** (opt-in) also stores the URL + token
+  server-side (`connection.json`, `/data/connection.json` on the add-on) so new
+  devices with no local token adopt it on first load. Off by default; the file is
+  gitignored and never committed. See **[Configuration](Configuration)**.
 
 ## Tech stack
 

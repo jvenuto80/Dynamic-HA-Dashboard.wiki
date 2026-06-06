@@ -11,12 +11,15 @@ Supervisor-managed **Home Assistant add-on** (sidebar panel via Ingress).
 ## Start here
 
 - **[Installation](Installation)** — run as an HA add-on or locally.
-- **[Configuration](Configuration)** — connect to HA, themes, ambient effects.
-- **[Features](Features)** — tiles, glance strip, ambient backdrop, motion.
+- **[Configuration](Configuration)** — connect to HA, no-code setup, themes.
+- **[Features](Features)** — tiles, glance strip, media, vacuum, ambient backdrop.
+- **[Recipes](Recipes)** — quick how-tos: camera on a tile, reverse a slider, UniFi NOC.
+- **[NOC / Servers Dashboard](NOC-Servers-Dashboard)** — infrastructure monitoring board.
 - **[Layout: Backup & Restore](Layout-Backup-and-Restore)** — export/import your dashboard.
 - **[Architecture](Architecture)** — source layout and data flow.
 - **[Add-on Development](Add-on-Development)** — build, versioning, releasing.
 - **[Troubleshooting / FAQ](Troubleshooting)** — common issues.
+- **[Screenshots & Motion](Screenshots)** — the full gallery and animation clips.
 - **[Contributing](Contributing)** — dev guidelines.
 
 ## At a glance

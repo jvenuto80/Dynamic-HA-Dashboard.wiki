@@ -37,6 +37,67 @@
 - `DashboardView` renders a view's scenes + tile grid; `RoomNav` switches rooms.
 - `DetailPanel` flyout — full controls, camera feed, history graph, scenes, links.
 
+## Vacuum control center
+
+The vacuum tile shows the **live map** as its background with battery, status and
+quick Clean/Dock buttons; its flyout is a full control center (large live map,
+status summary, Clean/Stop/Dock/Locate, suction + cleaning-mode selectors with
+friendly **Vac & Mop / Vac / Mop / Vac → Mop** labels, per-room selection with
+one-tap clean, and maintenance bars for brushes/filter/sensors). Built for the
+Dreame (Tasshack `dreame_vacuum`) integration.
+
+**Add it yourself** by picking any `vacuum.*` entity in the tile picker — the rich
+tile + flyout apply automatically, and the map, rooms, modes and consumables are
+auto-discovered from the entity's companion `camera.*_map` and `select.*` entities
+(it degrades gracefully for non-Dreame vacuums).
+
+## Media & Music Assistant
+
+- **Auto "Now Playing" media view** (`MediaAutoView`, page `kind: 'media'`) —
+  automatically lists every media device and shows transport controls only when
+  something is actually playing on that device. No manual tile placement needed.
+- **Media de-duplication** (`lib/mediaDevices.ts`) — one physical device that
+  exposes several `media_player` entities (e.g. an Android TV with ADB + Cast +
+  remote) is collapsed to a single entry. The same matching rule feeds the Media
+  page, the header subtitle, and the at-a-glance strip so they always agree.
+- **Manual merge** — when name heuristics can't tell two entities are the same
+  device (abbreviations, possessives), select them in the Media page edit mode
+  and **Merge into one**; a badge + split button let you undo. Persists on the
+  view (`view.mediaMerge`).
+- **Per-page controls (edit mode)** — type-ahead device filter to show/hide
+  devices, a **Small / Medium / Large** tile-size selector (fixed-width columns
+  so a lone playing tile doesn't span the page), and a toggle for the Music
+  Assistant button.
+- **Music Assistant search** (`MusicAssistantSearch`) — search the MA library
+  (artists, albums, tracks, playlists) from a right-side flyout and tap a result
+  to play it on any MA player. The player list is filtered to MA devices via the
+  entity registry and narrowed to **only active (available) players**; sync /
+  speaker groups remain. Artwork shows by default (opt-out per tile).
+
+## In-app page management
+
+- **PagesManager** — create, rename, re-icon, reorder, and delete pages directly
+  in the app, no layout JSON editing by hand. Each page also has a **board-type**
+  selector (**Tiles**, **Sensor graphs**, **NOC (servers)**, **Cameras**, **Now
+  Playing**) and **per-page header toggles** to hide the greeting/weather/people.
+- **NOC (servers) board** — a monitoring page for infrastructure. See the
+  dedicated **[NOC / Servers Dashboard](NOC-Servers-Dashboard)** page.
+- **Guided onboarding & empty states** — first-run guidance, friendlier
+  empty/loading states, and optimistic toggles (tiles respond instantly and
+  reconcile with HA).
+
+## Theming
+
+- **4 themes** — Midnight, Slate, OLED Black, Light (Settings modal).
+- **Accent color** picker (8 swatches + custom). `applyTheme()` sets
+  `--accent-orange`, `--accent-primary`, and an **`--accent-rgb` triplet** so the
+  accent recolors the entire UI (no hardcoded orange).
+- **Date & time format** — choose how timestamps render (e.g. `MM/DD/YY · 12-hour`,
+  `DD/MM/YY · 24-hour`, `YYYY-MM-DD`, or your system locale) and a **duration /
+  uptime style** (`3d 4h 23m`, `3:04:23:24`, or words). Everything is drawn in the
+  **browser's own timezone**, and uptime/boot sensors are auto-shown as elapsed
+  time.
+
 ## At-a-glance header strip
 
 `GlanceStrip` shows a row of summary buttons (lights on, who's home, climate,

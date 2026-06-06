@@ -21,6 +21,45 @@ baked into the image.
 > On tablets/kiosks, prefer the **IP form** (`http://<HA-IP>:8123`) —
 > `homeassistant.local` often doesn't resolve there.
 
+---
+
+## Set up from scratch — no code required
+
+Everything below is done in the running app; you never edit `config.ts` or
+`layouts.json` by hand:
+
+1. **Connect.** On first launch the **guided onboarding** asks for your HA URL and
+   a long-lived token (create one in HA → *Profile → Security*), with a **Test**
+   button to confirm before saving.
+2. **Start blank.** Open **Settings → Dashboard data → Start blank** to clear the
+   sample layout and begin with an empty **Home** page plus a zero-config
+   **Media** page. (**Reset to default** restores the bundled sample instead.)
+3. **Add pages.** Use **PagesManager** to create, rename, re-icon, reorder, and
+   delete pages. Each page also has a **board-type** selector (Tiles, Sensor
+   graphs, NOC servers, Cameras, Now Playing).
+4. **Add tiles.** In **Edit mode**, click **+ Add Tile** and pick any entity from
+   the searchable picker (lights, switches, covers, locks, climate, media,
+   **vacuum**, sensors, scenes, scripts, buttons, and more). Drag to arrange;
+   open **per-tile settings** for camera entity, links, quick actions, flyout
+   options, slider direction, and size.
+5. **Add scenes.** Each page has a scene picker; scenes you add show with their HA
+   friendly name and icon automatically.
+6. **People appear automatically.** Every `person.*` entity is discovered and
+   shown in the header / People tracker — no configuration needed.
+7. **Weather appears automatically.** The header forecast + ambient backdrop pick
+   up any `weather.*` entity; choose a specific one in Settings → Appearance if
+   you have several.
+8. **Theme it.** Pick a theme + accent color in Settings.
+9. **Monitor infrastructure (optional).** Switch any page to the **NOC (servers)**
+   board type in **Manage Pages** to build a monitoring dashboard for servers,
+   UPSes, switches and Docker — see **[NOC / Servers Dashboard](NOC-Servers-Dashboard)**.
+
+The bundled `config.ts` catalogs (sample `scenes`, `persons`, and `rooms`) are
+only a starting **seed**; a connected user can replace all of it from the UI, and
+**Start blank** gives them a clean slate to do so.
+
+---
+
 ### Remember connection on this server (opt-in)
 
 By default the token lives only in the browser you typed it into, so each new
