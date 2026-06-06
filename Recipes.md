@@ -90,6 +90,37 @@ Each button in the header **glance strip** is fully editable in edit mode.
 
 ---
 
+## Search and cast with Music Assistant
+
+Search the Music Assistant library and play a result on any player, right from the
+dashboard.
+
+> **Requires** the [Music Assistant](https://www.music-assistant.io/) integration
+> set up in Home Assistant. Glance auto-discovers it — there's nothing to configure
+> in the dashboard.
+
+1. **Add the launcher.** In **Edit mode**, add the **Music Search** tile from the
+   tile picker (it appears alongside your entities). On a **Media** page you can
+   instead toggle the **Music Assistant button** on in the page's edit controls.
+2. **Open it.** Tap the tile — a search flyout opens on the right.
+3. **Search.** Type an artist, album, track or playlist. Optionally narrow by type
+   (**All / Artists / Albums / Tracks / Playlists / Radio**), set a result
+   **limit**, and toggle **Library only** (your own library vs. streaming
+   providers) or **Favourites only**.
+4. **Pick a player.** Choose a target from the player dropdown — it lists **only
+   Music Assistant players** (and only ones currently active; sync/speaker groups
+   stay). Your last choice is remembered.
+5. **Play.** Tap any result to cast it to the selected player.
+
+> Don't see your speaker in the dropdown? It must be a **Music Assistant** player
+> and currently available — players disabled in MA, or that are `unavailable`,
+> are filtered out.
+
+> **Credit.** Inspired by
+> [fastxl2024/mass-search-card](https://github.com/fastxl2024/mass-search-card).
+
+---
+
 ## Set up a UniFi switch on the NOC board
 
 Turn a page into a **NOC (servers)** board first (**Manage Pages → board-type →

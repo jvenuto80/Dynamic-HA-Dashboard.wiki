@@ -74,6 +74,36 @@ auto-discovered from the entity's companion `camera.*_map` and `select.*` entiti
   entity registry and narrowed to **only active (available) players**; sync /
   speaker groups remain. Artwork shows by default (opt-out per tile).
 
+### How Music Assistant search works
+
+The **Music Search** tile is a launcher: tapping it opens a right-side flyout
+where you search the [Music Assistant](https://www.music-assistant.io/) library
+and cast a result to any player — all from the dashboard, without leaving for the
+HA media browser.
+
+- **Requirement.** The [Music Assistant](https://www.music-assistant.io/)
+  integration must be set up in Home Assistant (it adds the `music_assistant.*`
+  services and exposes its players as `media_player.*` entities). Glance
+  auto-discovers the integration's config entry — there's nothing to configure in
+  the dashboard.
+- **Search.** Type a term and (optionally) narrow by type — **All / Artists /
+  Albums / Tracks / Playlists / Radio** — set a result **limit**, and toggle
+  **Library only** (your own library vs. streaming providers) and **Favourites
+  only**. Results come back grouped with artwork and a subtitle (artist / album /
+  version). Under the hood this calls the `music_assistant.search` service.
+- **Cast.** Pick a player from the dropdown and tap any result to play it
+  (`music_assistant.play_media`). Your last-used player is remembered. The player
+  list is **only Music Assistant players** (resolved from the entity registry by
+  `platform === 'music_assistant'`) and **only active ones** — players you
+  disabled in MA drop off, while sync / speaker groups stay.
+- **Adding the tile.** In **Edit mode**, add the **Music Search** special tile
+  from the tile picker (it appears alongside your entities). On a **Media** page
+  you can also toggle the Music Assistant button on/off in the page's edit
+  controls. See **[Recipes](Recipes#search-and-cast-with-music-assistant)**.
+
+> **Credit.** The Music Assistant search idea was inspired by
+> [fastxl2024/mass-search-card](https://github.com/fastxl2024/mass-search-card).
+
 ## In-app page management
 
 - **PagesManager** — create, rename, re-icon, reorder, and delete pages directly
