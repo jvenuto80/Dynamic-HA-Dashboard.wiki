@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Features](Features)
+- [Pages & Board Types](Pages-and-Board-Types)
 - [Recipes](Recipes)
 - [NOC / Servers Dashboard](NOC-Servers-Dashboard)
 - [Layout: Backup & Restore](Layout-Backup-and-Restore)

@@ -64,6 +64,13 @@ auto-discovered from the entity's companion `camera.*_map` and `select.*` entiti
   device (abbreviations, possessives), select them in the Media page edit mode
   and **Merge into one**; a badge + split button let you undo. Persists on the
   view (`view.mediaMerge`).
+- **Collapse synchronized speaker groups** — when speakers play together as a
+  group, the page shows just the **group** card instead of the group plus each
+  member. Recognises standard `group_members` groups (Cast / Sonos / Squeezebox),
+  **Music Assistant** sync groups (shared `active_queue`), and the silent passive
+  speaker outputs an MA group drives — and never hides a lone playing speaker.
+  Toggle per page with **Combine grouped speakers** (on by default,
+  `view.mediaSplitGroups`).
 - **Per-page controls (edit mode)** — type-ahead device filter to show/hide
   devices, a **Small / Medium / Large** tile-size selector (fixed-width columns
   so a lone playing tile doesn't span the page), and a toggle for the Music
@@ -116,7 +123,8 @@ HA media browser.
   in the app, no layout JSON editing by hand. Each page also has a **board-type**
   selector (**Tiles**, **Sensor graphs**, **NOC (servers)**, **Cameras**, **Now
   Playing**) and **per-page header toggles** to hide the greeting/weather/people.
-  Switching board type is one dropdown — see the recipes for
+  See **[Pages & Board Types](Pages-and-Board-Types)** for what each board type does
+  and every per-page setting, plus the recipes for
   **[Now Playing](Recipes#switch-a-page-to-now-playing-media)**,
   **[Sensor graphs](Recipes#switch-a-page-to-sensor-graphs)** and
   **[Cameras](Recipes#switch-a-page-to-a-cameras-page)**.

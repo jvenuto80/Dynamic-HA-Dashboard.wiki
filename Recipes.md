@@ -159,15 +159,22 @@ placement.
    badge + split button let you undo. (Persists as `view.mediaMerge`.)
 4. **Pick a tile size.** Use the **Small / Medium / Large** selector — columns are a
    fixed width so a single playing tile doesn't stretch across the whole page.
-5. **Toggle the Music Assistant button.** Turn the **Music Assistant button** on/off
+5. **Combine grouped speakers.** Leave **Combine grouped speakers** on (default) so a
+   synchronized speaker group shows a single **group** card instead of the group plus
+   each member. It recognises standard `group_members` groups (Cast / Sonos /
+   Squeezebox), **Music Assistant** sync groups, and the silent passive speaker
+   outputs an MA group drives — while never hiding a lone playing speaker. Turn it
+   **off** to show every grouped speaker separately.
+6. **Toggle the Music Assistant button.** Turn the **Music Assistant button** on/off
    in the page's edit controls (see
    **[Search and cast with Music Assistant](#search-and-cast-with-music-assistant)**).
-6. **Per-device artwork & media settings.** Click the **image icon** on a device row
+7. **Per-device artwork & media settings.** Click the **image icon** on a device row
    to set **Show artwork** and an **Artwork source** for that device — see
    **[Fix missing media artwork](#fix-missing-media-artwork)**.
 
 > Everything you set here is saved in your
-> **[layout backup](Layout-Backup-and-Restore)**.
+> **[layout backup](Layout-Backup-and-Restore)**. For a full tour of every board type
+> and per-page setting, see **[Pages & Board Types](Pages-and-Board-Types)**.
 
 ---
 
