@@ -94,6 +94,10 @@ Values resolve: **Settings (localStorage) → Vite env → default**.
   whole UI (driven by an `--accent-rgb` triplet).
 - **Ambient effects** — toggle the weather-reactive backdrop (rain/snow particles,
   lightning in thunderstorms) and time-of-day tint.
+- **Language** — English, Russian, German, French, Polish, or Dutch, chosen under
+  Settings → Appearance → Interface language. The choice applies instantly, is
+  remembered per device (localStorage `ha-dashboard-lang`), and falls back to
+  English for anything untranslated.
 
 All animations respect `prefers-reduced-motion: reduce`.
 

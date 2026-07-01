@@ -145,6 +145,10 @@ HA media browser.
   uptime style** (`3d 4h 23m`, `3:04:23:24`, or words). Everything is drawn in the
   **browser's own timezone**, and uptime/boot sensors are auto-shown as elapsed
   time.
+- **Language** — the entire UI ships in six languages (English, Russian, German,
+  French, Polish, Dutch) with correct per-language plural rules (CLDR). Switch it in
+  Settings → Appearance → Interface language; the choice is remembered per device
+  and any untranslated key falls back to English.
 
 ## At-a-glance header strip
 

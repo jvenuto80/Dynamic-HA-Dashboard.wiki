@@ -30,6 +30,7 @@ Supervisor-managed **Home Assistant add-on** (sidebar panel via Ingress).
 | **Sidebar panel name** | Glance |
 | **Add-on / repo name** | Glance — HA Dashboard |
 | **Connection** | Direct WebSocket to Home Assistant |
+| **Languages** | English, Russian, German, French, Polish, Dutch |
 | **Deploy options** | Local Vite dev, or HA add-on (Ingress) |
 | **Layout storage** | `layouts.json` (add-on: `/data/layouts.json`) |
 | **Settings storage** | `localStorage` (per browser/device) |

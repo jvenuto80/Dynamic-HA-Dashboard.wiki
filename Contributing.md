@@ -18,6 +18,10 @@ npm run preview    # serve the production build
   hardcoding colors so themes/accents recolor correctly.
 - **Respect `prefers-reduced-motion: reduce`** for any new animation.
 - **One component per surface** under `src/components/`.
+- **Keep translations in sync** — all user-facing text lives in `src/i18n.ts`, and
+  every locale is typed `const xx: typeof ru`, so adding or changing a key means
+  updating all six languages (en/ru/de/fr/pl/nl) or the build fails. Use `t()` for
+  new UI strings instead of hardcoding English.
 - **Don't commit personal data** — `layouts.json` and
   `my-dashboard-layout.backup.json` are gitignored on purpose.
 
