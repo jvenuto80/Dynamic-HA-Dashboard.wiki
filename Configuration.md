@@ -94,12 +94,32 @@ Values resolve: **Settings (localStorage) → Vite env → default**.
   whole UI (driven by an `--accent-rgb` triplet).
 - **Ambient effects** — toggle the weather-reactive backdrop (rain/snow particles,
   lightning in thunderstorms) and time-of-day tint.
+- **Compact sections** — flow room sections into a responsive masonry so short
+  ones sit side-by-side instead of each claiming a full-width band.
+- **Smart grouping** — fold a section into a single summary bar when nothing in it
+  is on; it reopens on activity or a tap.
+- **Status change dots** — a tiny dot on each tile pulses once when that device
+  changes (a door unlocks, a light flips, motion is detected).
+- **Scene color wash** — the full-screen color flash on scene activation: **Radial
+  burst**, **Curtain sweep**, **Edge glow**, or **Off**. Changing it previews the
+  effect live. See **[Features → Scene color wash](Features#premium-feel-polish)**.
+- **Assist button** — show/hide the floating microphone that opens Home Assistant
+  Assist. See **[Features → Voice & Assist](Features#voice--assist)**.
+- **Pull to refresh** — enable the touch drag-down-to-reload gesture. See
+  **[Features → Touch gestures](Features#touch-gestures)**.
+- **Now-playing lock screen** — tapping a playing media tile opens a full-bleed
+  now-playing takeover instead of the detail flyout.
+- **Idle screensaver** — after N idle minutes a wall tablet drifts to a dimmed
+  clock with date, temperature, and ambient album art; any input wakes it
+  (per-device, `0` = off).
 - **Language** — English, Russian, German, French, Polish, or Dutch, chosen under
   Settings → Appearance → Interface language. The choice applies instantly, is
   remembered per device (localStorage `ha-dashboard-lang`), and falls back to
   English for anything untranslated.
 
-All animations respect `prefers-reduced-motion: reduce`.
+Appearance preferences (except the per-device screensaver timer) **sync across
+devices** through the add-on when **Sync preferences across devices** is on. All
+animations respect `prefers-reduced-motion: reduce`.
 
 ---
 
@@ -123,7 +143,7 @@ real conditions:
 
 | Param      | Values                      | Effect                        |
 | ---------- | --------------------------- | ----------------------------- |
-| `?precip=` | `rain` `snow` `none`        | Force the precipitation layer |
+| `?precip=` | `rain` `snow` `storm` `none` | Force the precipitation layer (`storm` = rain + lightning) |
 | `?tod=`    | `dawn` `day` `dusk` `night` | Force the time-of-day tint    |
 
 Example: `http://localhost:3000/?precip=snow&tod=dusk`. No params = real

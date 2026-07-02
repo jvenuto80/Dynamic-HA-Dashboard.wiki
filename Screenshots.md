@@ -19,6 +19,17 @@ here.
 
 ---
 
+## Voice & Assist
+
+| | |
+|---|---|
+| ![Assist flyout](https://raw.githubusercontent.com/jvenuto80/Dynamic-HA-Dashboard/main/screenshots/70-assist.png) | ![Appearance settings](https://raw.githubusercontent.com/jvenuto80/Dynamic-HA-Dashboard/main/screenshots/41-settings-appearance.png) |
+| **Assist** — a floating mic opens a chat panel; ask or command by voice or text | **Appearance settings** — scene color wash, Assist button, pull-to-refresh, and more |
+
+See **[Features → Voice & Assist](Features#voice--assist)**.
+
+---
+
 ## Flyouts & controls
 
 | | |
@@ -63,6 +74,18 @@ Short clips of the live animations.
 **View switching** — staggered tile-entrance cascade
 
 ![View switching](https://raw.githubusercontent.com/jvenuto80/Dynamic-HA-Dashboard/main/media/01-view-switching.gif)
+
+**Assist** — ask or command by voice or text, answered inline
+
+![Assist](https://raw.githubusercontent.com/jvenuto80/Dynamic-HA-Dashboard/main/media/09-assist.gif)
+
+**Scene color wash** — activating a scene flashes the room in its color (burst / curtain / glow)
+
+![Scene color wash](https://raw.githubusercontent.com/jvenuto80/Dynamic-HA-Dashboard/main/media/10-scene-wash.gif)
+
+**Pull-to-refresh** — drag down from the top for an elastic reload
+
+![Pull to refresh](https://raw.githubusercontent.com/jvenuto80/Dynamic-HA-Dashboard/main/media/11-pull-refresh.gif)
 
 **Media flyout** — spring-open with shared-element artwork morph
 

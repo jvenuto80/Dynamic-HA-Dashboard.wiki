@@ -117,6 +117,43 @@ HA media browser.
 > **Credit.** The Music Assistant search idea was inspired by
 > [fastxl2024/mass-search-card](https://github.com/fastxl2024/mass-search-card).
 
+## Voice & Assist
+
+A floating **microphone button** (bottom-right) opens a chat-style **Home
+Assistant Assist** panel (`AssistFlyout`), so you can control your home or ask a
+question without leaving the dashboard.
+
+- **Any conversation agent.** Commands go through Home Assistant's
+  `conversation/process` API — the same one the HA frontend's Assist box uses — so
+  whatever agent your server is configured with (built-in Assist, Home Assistant
+  Cloud, or an LLM) answers. Follow-up messages reuse the returned
+  `conversation_id`, so context carries across turns.
+- **Voice or text.** On browsers that expose speech recognition
+  (Chrome/Edge/Safari, over a secure origin) tap the mic and speak, with a live
+  transcript; the speech language follows your interface language. Where speech
+  isn't available the panel falls back to a text box with a short note.
+- **Clear feedback.** Assist's spoken reply is shown as a chat bubble; intents it
+  can't fulfil come back as an error-styled bubble.
+- **Optional.** Turn the button off in **Settings → Appearance → Assist button**
+  (on by default, synced across devices). It's hidden while editing, during
+  onboarding, and before the first connection.
+
+## Touch gestures
+
+- **Swipe navigation** — on phone widths (where the sidebar is hidden) swipe left/
+  right on the page to move between pages; it wraps around the ends. Swipes that
+  begin inside a horizontal carousel (scenes row, camera strip) scroll that
+  instead.
+- **Pull-to-refresh** (`usePullRefresh`) — on touch screens, drag down from the
+  very top of the page to stretch a floating **elastic indicator** with iOS-style
+  rubber-band resistance; the arrow winds up as you approach the threshold, arms
+  with an accent glow and a haptic tick, and releasing reloads the app (fresh code
+  + a clean HA socket — the wall-tablet "unstick it" gesture). Release early and
+  it springs back. It only engages at the top of the scroll, yields to swipe
+  navigation, and is disabled in edit mode (where a downward drag is tile
+  drag-and-drop). Toggle in **Settings → Appearance → Pull to refresh** (on by
+  default).
+
 ## In-app page management
 
 - **PagesManager** — create, rename, re-icon, reorder, and delete pages directly
@@ -183,6 +220,12 @@ morning") — so a user viewing the dashboard while away isn't greeted by name.
 - Staggered tile-entrance cascade on view switch.
 - Animated value transitions — count-up temps, smooth brightness fills,
   crossfading album art.
+- **Scene color wash** (`lib/sceneWash`) — activating a scene plays a quick
+  full-screen wash in that scene's own color. Pick the style in **Settings →
+  Appearance → Scene color wash**: **Radial burst** (erupts from the tapped
+  scene pill), **Curtain sweep** (a sheet of color drops and dissolves), **Edge
+  glow** (the screen edges pulse, bias-light style), or **Off**. Changing the
+  style previews it live so you can feel each one before saving.
 
 **Living, ambient feel** (`AmbientBackdrop`)
 - **Time-of-day ambiance** — dawn/day/dusk/night gradient tint, refreshed each minute.
