@@ -32,14 +32,14 @@ steps, architecture, file layout, versions, names, deployment), update **all** o
 
 - `README.md` (features, architecture, install, settings persistence)
 - `addon/README.md` (install guide, first-time setup, layout import/export)
-- `addon/CHANGELOG.md` (an entry per add-on version bump)
+- `addon/CHANGELOG.md` (an entry per app version bump)
 - `TODO.md` (mark items done / add new)
 - **This wiki** (the relevant pages)
 
 ## Versioning
 
-Keep `package.json` and `addon/config.yaml` versions **in sync**. Bump the add-on
-version on every add-on change. See [Add-on Development](Add-on-Development).
+Keep `package.json` and `addon/config.yaml` versions **in sync**. Bump the app
+version on every app change. See [App Development](App-Development).
 
 ## License
 

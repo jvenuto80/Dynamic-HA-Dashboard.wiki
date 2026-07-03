@@ -16,13 +16,13 @@ you never have to rebuild it by hand.
 2. **Dashboard data → Import layout**, pick the file.
 3. The dashboard validates it, saves, and reloads.
 
-## Moving to the add-on
+## Moving to the app
 
-The add-on seeds a **generic starter layout** on first run. To bring your existing
+The app seeds a **generic starter layout** on first run. To bring your existing
 dashboard over:
 
 1. Export from your current dashboard (above).
-2. Install + open the add-on.
+2. Install + open the app.
 3. **Connect first:** in **Settings → Home Assistant**, enter your server URL and
    **Long-Lived Access Token**, then **Save & reload** so the dashboard is
    connected.
@@ -42,4 +42,4 @@ dashboard over:
 - `exportLayout()` strips the derived `rows` before serializing; `importLayout()`
   validates that it's a non-empty array of views with string `id`s and throws on
   invalid input.
-- On the add-on, the live layout lives at `/data/layouts.json` (persistent volume).
+- On the app, the live layout lives at `/data/layouts.json` (persistent volume).

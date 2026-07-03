@@ -29,7 +29,7 @@ src/
   styles/theme.css     All styling + animations (single stylesheet)
 
 vite-layout-plugin.ts  Dev/preview middleware: GET/POST/DELETE /layout (honors LAYOUT_FILE)
-layouts.json           Persisted custom layout (on the add-on: /data/layouts.json)
+layouts.json           Persisted custom layout (on the app: /data/layouts.json)
 ```
 
 ## Data flow
@@ -39,7 +39,7 @@ layouts.json           Persisted custom layout (on the add-on: /data/layouts.jso
   `getForecast`, and `getHistory`.
 - **`useLayout`** loads the editable layout from `/layout` (falls back to a
   default) and writes changes back via the Vite middleware to `layouts.json` (or
-  `/data/layouts.json` on the add-on). It also exposes `exportLayout()` /
+  `/data/layouts.json` on the app). It also exposes `exportLayout()` /
   `importLayout()`.
 - **`App`** resolves the active view, renders its scenes + tiles, and owns the
   `DetailPanel` flyout (entity controls, camera, history, links, quick actions).
@@ -47,7 +47,7 @@ layouts.json           Persisted custom layout (on the add-on: /data/layouts.jso
 ## Layout persistence plumbing
 
 - `vite-layout-plugin.ts` serves `GET/POST/DELETE /layout`, reading/writing a JSON
-  file. The file path honors the `LAYOUT_FILE` env var (the add-on points it at
+  file. The file path honors the `LAYOUT_FILE` env var (the app points it at
   `/data/layouts.json`).
 - For Ingress, Vite uses `base: './'`, a `BASE_URL`-relative `/layout` fetch, and
   `preview.allowedHosts: true` so assets and the persistence API work behind
@@ -59,9 +59,9 @@ layouts.json           Persisted custom layout (on the add-on: /data/layouts.jso
   browser/device by default.
 - **Dashboard layout** saves server-side to `layouts.json` via the Vite middleware
   — shared across devices on the same host, and persisted to `/data/layouts.json`
-  on the add-on.
+  on the app.
 - **Remember connection on this server** (opt-in) also stores the URL + token
-  server-side (`connection.json`, `/data/connection.json` on the add-on) so new
+  server-side (`connection.json`, `/data/connection.json` on the app) so new
   devices with no local token adopt it on first load. Off by default; the file is
   gitignored and never committed. See **[Configuration](Configuration)**.
 

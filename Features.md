@@ -5,7 +5,7 @@
 - **Multiple views/pages** with a left **Sidebar** + **RoomNav**.
 - **Edit mode** — drag-and-drop tiles (`@dnd-kit`), add/remove tiles, add/reorder/
   remove scenes per view, reset to defaults. Saved to `layouts.json` (syncs across
-  devices on the same host; persists to `/data` on the add-on).
+  devices on the same host; persists to `/data` on the app).
 - **Per-tile settings** (`TileSettings`) — camera entity, links, quick actions,
   flyout config, reverse slider, custom artwork entity, tile size/span.
 - **Tile sizes** — by default tiles are compact 1x1; vacuums and covers (with a

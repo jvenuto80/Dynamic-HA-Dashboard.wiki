@@ -9,7 +9,7 @@
 - [NOC / Servers Dashboard](NOC-Servers-Dashboard)
 - [Layout: Backup & Restore](Layout-Backup-and-Restore)
 - [Architecture](Architecture)
-- [Add-on Development](Add-on-Development)
+- [App Development](App-Development)
 - [Troubleshooting / FAQ](Troubleshooting)
 - [Screenshots & Motion](Screenshots)
 - [Contributing](Contributing)

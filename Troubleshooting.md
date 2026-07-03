@@ -6,33 +6,33 @@ The panel title is set in `addon/config.yaml` (`panel_title: Glance`), but HA
 registers the sidebar panel **once and caches it**. A config change won't show
 until the panel re-registers. Fix, in order — stop at the first that works:
 
-1. **Update the add-on** to the latest version. If it still shows an old version,
+1. **Update the app** to the latest version. If it still shows an old version,
    the new title isn't installed yet.
-2. On the add-on's **Info** page, toggle **"Show in sidebar" OFF, then ON**.
+2. On the app's **Info** page, toggle **"Show in sidebar" OFF, then ON**.
 3. Hard-refresh the browser (Cmd/Ctrl+Shift+R) — the sidebar is browser-cached.
 4. **Settings → System → Restart → Restart Home Assistant** (Core restart).
 
 ## "Add to Home Assistant" opened the store but didn't add anything
 
 The button only **opens the Add repository dialog** (you still click **Add**), and
-on some HA/browser versions it just lands on the Add-on Store without the dialog.
+on some HA/browser versions it just lands on the App Store without the dialog.
 Use the **manual steps** in [Installation](Installation).
 
-## Add-on install takes a long time
+## App install takes a long time
 
 First install **builds from source on your device** (clones the repo + `npm run
 build`). Several minutes is normal; it needs internet access.
 
-## Can I run this without the add-on / Supervisor?
+## Can I run this without the app / Supervisor?
 
 Yes — run it locally with `npm run dev` (see [Installation](Installation) Option
-2). Add-ons require a Supervisor (HA OS or Supervised); HA Container/Core have no
-add-on store.
+2). Apps require a Supervisor (HA OS or Supervised); HA Container/Core have no
+app store.
 
 ## Where is my layout stored? Will I lose it on update?
 
 - Local/dev: `layouts.json` at the project root.
-- Add-on: `/data/layouts.json` (persistent — survives restarts and updates).
+- App: `/data/layouts.json` (persistent — survives restarts and updates).
 
 Back it up anytime via **Settings → Dashboard data → Export layout**. See
 [Layout: Backup & Restore](Layout-Backup-and-Restore).
@@ -40,8 +40,8 @@ Back it up anytime via **Settings → Dashboard data → Export layout**. See
 ## Is my token safe?
 
 The token is stored only in the browser's `localStorage`. It is never written to
-disk by the add-on or baked into the image — unless you opt in to **Remember
-connection on this server**, which stores it on the add-on's `/data` so other
+disk by the app or baked into the image — unless you opt in to **Remember
+connection on this server**, which stores it on the app's `/data` so other
 devices can auto-connect (see [Configuration](Configuration)).
 
 ## My dashboard is empty after importing a backup
@@ -110,7 +110,7 @@ Two different things use two different ports — don't mix them up:
 | **Server URL** (inside Settings) | HA's API | `http://<HA-IP>:8123` |
 | **Kiosk start URL** (Fully Kiosk address bar) | the dashboard itself | `http://<HA-IP>:3000` |
 
-- Point Fully Kiosk at **`http://<HA-IP>:3000`** (the add-on's direct port — set a
+- Point Fully Kiosk at **`http://<HA-IP>:3000`** (the app's direct port — set a
   host port of `3000` first, see [Installation](Installation) → *Direct port
   access*). `http://homeassistant.local:3000` usually fails on tablets; use the IP.
 - There is **no port 8124** — the dashboard runs on **3000**, HA's API on **8123**.

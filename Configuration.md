@@ -2,7 +2,7 @@
 
 ## First-time setup (connect to Home Assistant)
 
-The dashboard talks to HA directly over WebSocket from the browser, and the add-on
+The dashboard talks to HA directly over WebSocket from the browser, and the app
 **does not store your token**. On first open:
 
 1. Click the **gear / Settings** icon in the dashboard.
@@ -65,7 +65,7 @@ only a starting **seed**; a connected user can replace all of it from the UI, an
 By default the token lives only in the browser you typed it into, so each new
 device (tablet, kiosk) has to enter it again. Turn on **Remember connection on
 this server** under **Settings → Home Assistant** and save to store the URL +
-token server-side (`/data/connection.json` on the add-on). Any device that opens
+token server-side (`/data/connection.json` on the app). Any device that opens
 the dashboard **without** a local token then adopts the saved connection
 automatically and loads live data on first open.
 
@@ -118,7 +118,7 @@ Values resolve: **Settings (localStorage) → Vite env → default**.
   English for anything untranslated.
 
 Appearance preferences (except the per-device screensaver timer) **sync across
-devices** through the add-on when **Sync preferences across devices** is on. All
+devices** through the app when **Sync preferences across devices** is on. All
 animations respect `prefers-reduced-motion: reduce`.
 
 ---
@@ -129,9 +129,9 @@ animations respect `prefers-reduced-motion: reduce`.
   browser/device).
 - **Shared connection** (opt-in) → if **Remember connection on this server** is
   enabled, the URL + token are also stored server-side in `connection.json`
-  (`/data/connection.json` on the add-on) so other devices auto-connect.
+  (`/data/connection.json` on the app) so other devices auto-connect.
 - **Dashboard layout** → server-side `layouts.json` via the Vite middleware
-  (shared across devices on the same host); on the add-on it persists to
+  (shared across devices on the same host); on the app it persists to
   `/data/layouts.json` and survives restarts/updates.
 
 ---

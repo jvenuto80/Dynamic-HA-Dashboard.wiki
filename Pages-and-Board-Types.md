@@ -204,7 +204,7 @@ Glance auto-discovers the integration; there's nothing to configure. See
 | Nodes, metrics, ports, panels, chips | NOC (servers) | Edit mode → Add Device / Auto-detect |
 
 > Everything above is saved in your **[layout backup](Layout-Backup-and-Restore)** so
-> it syncs across devices and survives add-on restarts.
+> it syncs across devices and survives app restarts.
 
 ---
 
