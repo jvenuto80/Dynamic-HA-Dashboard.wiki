@@ -25,9 +25,11 @@ build`). Several minutes is normal; it needs internet access.
 
 ## Can I run this without the app / Supervisor?
 
-Yes — run it locally with `npm run dev` (see [Installation](Installation) Option
-2). Apps require a Supervisor (HA OS or Supervised); HA Container/Core have no
-app store.
+Yes. Only the **app-store install** needs a Supervisor (HA OS or Supervised) —
+HA Container/Core have no app store. But Glance is just a web app that connects
+to HA from the browser with a token, so you can **self-host it on any machine**
+(Docker, a Node container, or `npm run preview`) and point it at your HA URL.
+See [Installation](Installation) Option 2.
 
 ## Where is my layout stored? Will I lose it on update?
 

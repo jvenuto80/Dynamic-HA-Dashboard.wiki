@@ -9,7 +9,8 @@ most people) or **locally** for development.
 
 Runs on the HA server itself and shows up as the **Glance** panel in the sidebar.
 Requires a Supervisor (**HA OS** or **Supervised**). HA Container/Core have no
-app store and cannot use this.
+app store, so they can't install it this way — but you can still self-host Glance
+and point it at HA (see **Option 2** below).
 
 ### One-click
 
@@ -95,19 +96,34 @@ keep Ingress for normal and remote access.
 
 ---
 
-## Option 2 — Local development
+## Option 2 — Self-host it yourself (Docker, any server, or local dev)
+
+Glance is just a web app that connects to Home Assistant's API from the browser
+with a long-lived token — HA doesn't have to host it. So **HA Container / Core
+users (and anyone without a Supervisor) can still run Glance**: serve it on any
+machine and point it at your HA URL.
 
 ```bash
 npm install
 npm run dev        # Vite dev server on http://localhost:3000
 npm run build      # tsc -b + vite build  → dist/
-npm run preview    # serve the production build
+npm run preview    # serve the production build (also serves the persistence API)
 ```
 
-Strict TypeScript is enforced (`noUnusedLocals`); **the build must be 0 errors.**
+To containerize it, build the app and run `npm run preview` (or your own static
+server) inside a plain **Node** image — the repo's `addon/Dockerfile` is
+Home-Assistant-specific, so it's not the one to use for standalone. `npm run
+preview` also serves the `/layout`, `/settings`, and `/connection` API the
+dashboard uses to persist data.
 
-Set connection values via `.env` (copy `.env.example` → `.env`) or in the in-app
-Settings modal. See **[Configuration](Configuration)**.
+Each browser stores its own HA URL + token in `localStorage` (enter them once in
+the in-app **Settings** modal, or copy `.env.example` → `.env`). To have several
+devices auto-adopt one server-stored connection, set `ALLOW_LAN_CONNECTION=1`
+(the standalone equivalent of the app's `share_connection_on_lan` option) — only
+on a trusted LAN, since it serves the token to anyone who can reach the server.
+See **[Configuration](Configuration)**.
+
+Strict TypeScript is enforced (`noUnusedLocals`); **the build must be 0 errors.**
 
 ---
 
