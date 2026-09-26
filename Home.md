@@ -12,9 +12,9 @@ Supervisor-managed **Home Assistant app** (sidebar panel via Ingress).
 
 - **[Installation](Installation)** — run as an HA app or locally.
 - **[Configuration](Configuration)** — connect to HA, no-code setup, themes.
-- **[Features](Features)** — tiles, glance strip, media, vacuum, ambient backdrop.
+- **[Features](Features)** — tiles, Room Summary tiles, glance strip, media, vacuum, ambient backdrop.
 - **[Pages & Board Types](Pages-and-Board-Types)** — what Tiles / Sensor graphs / NOC / Cameras / Now Playing do, and every per-page setting.
-- **[Recipes](Recipes)** — quick how-tos: camera on a tile, reverse a slider, UniFi NOC.
+- **[Recipes](Recipes)** — quick how-tos: camera on a tile, Room Summary tile, reverse a slider, UniFi NOC.
 - **[NOC / Servers Dashboard](NOC-Servers-Dashboard)** — infrastructure monitoring board.
 - **[Layout: Backup & Restore](Layout-Backup-and-Restore)** — export/import your dashboard.
 - **[Architecture](Architecture)** — source layout and data flow.
@@ -30,7 +30,7 @@ Supervisor-managed **Home Assistant app** (sidebar panel via Ingress).
 | **Sidebar panel name** | Glance |
 | **App / repo name** | Glance — HA Dashboard |
 | **Connection** | Direct WebSocket to Home Assistant |
-| **Languages** | English, Russian, German, French, Polish, Dutch |
+| **Languages** | English, Russian, German, French, Polish, Dutch, Spanish |
 | **Deploy options** | Local Vite dev, or HA app (Ingress) |
 | **Layout storage** | `layouts.json` (app: `/data/layouts.json`) |
 | **Settings storage** | `localStorage` (per browser/device) |

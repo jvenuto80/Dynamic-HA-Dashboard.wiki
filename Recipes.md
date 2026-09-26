@@ -93,6 +93,34 @@ on the kind of page:
 
 ---
 
+## Add a Room Summary tile
+
+Show a whole room — temperature, humidity, lights on and any problems — on one
+tile, driven by your Home Assistant **areas**.
+
+1. **Edit mode** → **Add tile** in the section you want.
+2. Pick the **Room Summary** card (listed above your entities).
+3. Choose the **area** from the list (search by name). The tile appears showing
+   e.g. `74.3°F · 68% · 4 lights`.
+4. Optional — **gear** on the tile to tune it:
+   - **Temperature source** — if the reading looks high, a device is probably
+     reporting its own internal heat (smart speakers often read 90°F+). Pick the
+     room's real sensor here. *Alternative:* set the area's **Temperature sensor**
+     in Home Assistant (Settings → Areas → the area) and every Room tile for
+     that area uses it.
+   - **Devices list shows** — add Sensors, Buttons, etc. to the flyout, or
+     remove types you don't need.
+   - **Excluded entities → Exclude entity** — drop anything that shouldn't count
+     (e.g. a server's switches assigned to the office).
+   - **Show on tile** — hide stats you don't want on the face.
+5. Tap the tile (outside edit mode) to open the room flyout.
+
+> The tile follows the area's name in Home Assistant. Type a **Name** only if you
+> want a custom label. See **[Features → Room Summary tiles](Features#room-summary-tiles)**
+> for exactly how the numbers are calculated.
+
+---
+
 ## Configure an at-a-glance button
 
 Each button in the header **glance strip** is fully editable in edit mode.

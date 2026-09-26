@@ -37,6 +37,68 @@
 - `DashboardView` renders a view's scenes + tile grid; `RoomNav` switches rooms.
 - `DetailPanel` flyout — full controls, camera feed, history graph, scenes, links.
 
+## Room Summary tiles
+
+A **Room Summary** tile turns a Home Assistant **area** into one card: the room's
+temperature, humidity and how many lights are on — e.g. `74.3°F · 68% · 4 lights`
+— plus an amber (warning) or red (critical) **badge** when something needs
+attention. Tap it for a **room flyout** with Climate, Problems and a Devices list;
+tap any row to open that entity's full controls. Several rooms can sit on the
+same page. See **[Recipes → Add a Room Summary tile](Recipes#add-a-room-summary-tile)**.
+
+**What counts as "in the room".** Every entity assigned to the area in Home
+Assistant — directly, or through its device's area. Disabled and hidden entities
+are skipped, and so are **diagnostic / config** entities (a smart plug's chip
+temperature, restart buttons, firmware updates), so they never skew the numbers or
+clutter the list.
+
+**How the numbers are worked out.**
+
+- **Temperature / humidity** — in order: the sensor you picked in the tile's
+  settings → the area's own **Temperature / Humidity sensor** set in Home
+  Assistant (Settings → Areas) → the average of the room's sensors (never mixing
+  °C with °F).
+- **Lights on** — each physical light counts once:
+  - **Light groups** (group helpers, including nested ones) aren't counted on top
+    of their member lights. A group whose members all live in *other* rooms still
+    counts as one light.
+  - **Segments** (Govee / WLED "… Segment 001") fold under their main light on the
+    same device.
+- **Problems** — *critical*: a smoke, gas, moisture (leak) or problem sensor that
+  is on. *Warning*: an unavailable light, lock or thermostat. One offline device
+  shows as a single warning (`unavailable ×15`), not one per segment.
+
+**Room flyout.** Devices are grouped by type (Lights, Switches, Covers…), with
+groups listed first and marked **Group**, folded segments shown as a `+N` badge,
+and readable values (`Off`, `100%`, `75.2°F`, formatted dates). Offline entities
+are dimmed. By default only controllable types are listed; a footer tells you how
+many entities the filter is hiding.
+
+**Per-tile settings** (Edit mode → gear on the tile):
+
+| Setting | Default | What it does |
+|---|---|---|
+| Room (area) | — | Which HA area the tile summarises. Changing it clears the sensor picks and excludes (they belonged to the old room). |
+| Show on tile | all on | Temperature, Humidity, Lights on, Problems. |
+| Flag offline lights, locks & thermostats | on | Turn off to stop "unavailable" warnings. |
+| Fold light segments under their main entity | on | Turn off to list and count every segment separately. |
+| Temperature source / Humidity source | Auto | Pick one of the room's sensors (shown with its current value). |
+| Devices list shows | Lights, Switches, Fans, Covers, Locks, Climate, Media, Vacuums | Also available: Cameras, Scenes, Scripts, Buttons, Sensors, Binary sensors, Other. |
+| Excluded entities | none | Ignored everywhere on this tile — stats, problems and the devices list. The picker only offers the room's own entities. |
+
+The tile shows the area's **live name** from Home Assistant (renaming the area
+renames the tile) unless you type a custom name. Area, device and entity changes
+made in Home Assistant appear automatically — no reload needed.
+
+**Performance.** The area data is only downloaded when a Room tile is on the
+dashboard or edit mode is open, using Home Assistant's compact
+`list_for_display` registry (about 7× smaller than the full list on a large
+install). Works with non-admin tokens.
+
+> **Credit.** Room Summary tiles were contributed by
+> [@efimofline](https://github.com/efimofline) in
+> [#50](https://github.com/jvenuto80/Dynamic-HA-Dashboard/pull/50) (2.2.0).
+
 ## Vacuum control center
 
 The vacuum tile shows the **live map** as its background with battery, status and
@@ -182,8 +244,8 @@ question without leaving the dashboard.
   uptime style** (`3d 4h 23m`, `3:04:23:24`, or words). Everything is drawn in the
   **browser's own timezone**, and uptime/boot sensors are auto-shown as elapsed
   time.
-- **Language** — the entire UI ships in six languages (English, Russian, German,
-  French, Polish, Dutch) with correct per-language plural rules (CLDR). Switch it in
+- **Language** — the entire UI ships in seven languages (English, Russian, German,
+  French, Polish, Dutch, Spanish) with correct per-language plural rules (CLDR). Switch it in
   Settings → Appearance → Interface language; the choice is remembered per device
   and any untranslated key falls back to English.
 

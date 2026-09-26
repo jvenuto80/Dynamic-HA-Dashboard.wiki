@@ -31,6 +31,21 @@ to HA from the browser with a token, so you can **self-host it on any machine**
 (Docker, a Node container, or `npm run preview`) and point it at your HA URL.
 See [Installation](Installation) Option 2.
 
+## A Room Summary tile shows the wrong temperature / light count
+
+- **Temperature too high** — a device in the area is reporting its own internal
+  heat (smart speakers, voice satellites and hubs often read 90°F+) and HA doesn't
+  mark it as diagnostic. Open the tile's **gear → Temperature source** and pick the
+  room's real sensor, or set the area's **Temperature sensor** in Home Assistant
+  (Settings → Areas). Use **Excluded entities** to drop it entirely.
+- **Too many lights or devices** — the tile counts whatever Home Assistant has
+  assigned to the area (directly or via the device). Move stray devices to the
+  right area in HA, or add them to the tile's **Excluded entities**.
+- **Hue app rooms/zones** are listed by name rather than entity, so they can't be
+  recognised as groups and count as one extra light. Exclude them if needed.
+- **Changes in HA** (areas, device assignments, area sensors) appear on their
+  own within a couple of seconds — no reload needed.
+
 ## Where is my layout stored? Will I lose it on update?
 
 - Local/dev: `layouts.json` at the project root.

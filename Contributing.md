@@ -7,7 +7,15 @@ npm install
 npm run dev        # Vite dev server on http://localhost:3000
 npm run build      # tsc -b + vite build  → dist/
 npm run preview    # serve the production build
+npm test           # unit tests (vitest)
+npm run test:e2e   # Playwright e2e (build first)
 ```
+
+The e2e suite starts its own `vite preview` on port **4179** with its layout,
+settings and connection files in the OS temp dir, so tests that reset the layout
+never touch your real `layouts.json`. Build **without** your `.env` token (e.g.
+`VITE_HA_TOKEN= VITE_HA_URL= npm run build`) — the i18n tests expect the
+first-run onboarding screen, which a baked-in token skips.
 
 ## Guidelines
 
@@ -20,7 +28,7 @@ npm run preview    # serve the production build
 - **One component per surface** under `src/components/`.
 - **Keep translations in sync** — all user-facing text lives in `src/i18n.ts`, and
   every locale is typed `const xx: typeof ru`, so adding or changing a key means
-  updating all six languages (en/ru/de/fr/pl/nl) or the build fails. Use `t()` for
+  updating all seven languages (en/ru/de/fr/pl/nl/es) or the build fails. Use `t()` for
   new UI strings instead of hardcoding English.
 - **Don't commit personal data** — `layouts.json` and
   `my-dashboard-layout.backup.json` are gitignored on purpose.

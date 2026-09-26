@@ -12,10 +12,14 @@ src/
     useHomeAssistant.ts  WebSocket connection, entity state, callHA, history/forecast
     useLayout.ts         Loads/saves the layout (views, tiles, glance); export/import; startBlank/reset
     useArtworkColor.ts   Extracts a dominant color from now-playing artwork
+    useAreaRegistry.ts   Room Summary: lazily loads area/device/entity registries, live-updates, getRoomSummary()
 
   lib/
     layout.ts          viewRows() and layout helpers
     tileSize.ts        Tile span/size logic
+    areaRegistry.ts    Fetch + normalize HA registries (compact list_for_display)
+    roomSummary.ts     Room Summary engine: area membership, climate, lights on, problems, group/segment folding
+    roomTile.ts        Room tile ids (glance.room.<area>), per-tile options, flyout grouping
     glance.ts          At-a-glance metric catalog + computeMetric()
     mediaDevices.ts    Media de-dup: friendlyName, deviceNameKey, group/dedupe (+ manual merges)
     persons.ts         resolvePersons(): auto-discover person.* (config names override)
