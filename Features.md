@@ -99,6 +99,25 @@ install). Works with non-admin tokens.
 > [@efimofline](https://github.com/efimofline) in
 > [#50](https://github.com/jvenuto80/Dynamic-HA-Dashboard/pull/50) (2.2.0).
 
+## Alarm panel card
+
+Add any `alarm_control_panel` entity (Alarmo, UniFi NVR alarm, Ring,
+Envisalink, Total Connect, …) from the tile picker.
+
+- **Tile** — a shield icon and the panel's state: **green** when armed, **amber**
+  while arming / pending, **pulsing red** when triggered (no pulse with
+  reduced motion).
+- **Flyout** — tap the tile to arm or disarm:
+  - Only the modes the panel supports are offered (**Home / Away / Night /
+    Vacation / Custom bypass**), read from its `supported_features`.
+  - A **keypad** (numeric codes) or a **code field** (text codes) appears
+    automatically when the panel has a code; nothing is shown for code-less
+    panels. Disarm always sends the code; arming does only when the panel's
+    `code_arm_required` is on. A wrong code shows Home Assistant's error.
+  - **Trigger** (panic) is shown only if the panel supports it and needs a
+    second tap to fire.
+  - "Last changed by" appears when the integration reports it.
+
 ## Vacuum control center
 
 The vacuum tile shows the **live map** as its background with battery, status and

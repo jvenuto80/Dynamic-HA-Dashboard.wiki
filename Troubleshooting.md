@@ -46,6 +46,17 @@ See [Installation](Installation) Option 2.
 - **Changes in HA** (areas, device assignments, area sensors) appear on their
   own within a couple of seconds — no reload needed.
 
+## Profile pictures show as broken images
+
+Fixed in **2.2.1**. When Glance is opened through a **reverse proxy** (e.g.
+Nginx Proxy Manager or Traefik in front of the app's port 3000), older versions
+loaded avatars through the app's own `/api` proxy. The reverse proxy adds an
+`X-Forwarded-For` header, and Home Assistant answers `400 Bad Request` because the
+app isn't in its `trusted_proxies`. Update to 2.2.1 or later: avatars now load
+straight from your Home Assistant URL, and fall back to the person's initial if a
+picture still can't load. Make sure the **Home Assistant URL** in Settings is one
+the device can reach (e.g. your external HA hostname when away from home).
+
 ## Where is my layout stored? Will I lose it on update?
 
 - Local/dev: `layouts.json` at the project root.

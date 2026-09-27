@@ -93,6 +93,19 @@ on the kind of page:
 
 ---
 
+## Add an alarm panel
+
+1. **Edit mode** → **Add tile** in the section you want (e.g. a "Security"
+   section).
+2. Search for the panel's name or `alarm_control_panel` and pick it.
+3. Outside edit mode, tap the tile to arm (Home / Away / Night…) or disarm. If
+   your panel uses a code, enter it on the keypad first.
+
+> Glance never stores your alarm code — it's sent with the arm/disarm command
+> and cleared as soon as the panel changes state.
+
+---
+
 ## Add a Room Summary tile
 
 Show a whole room — temperature, humidity, lights on and any problems — on one
